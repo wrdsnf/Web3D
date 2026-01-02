@@ -25,7 +25,44 @@
   display: none;
 }
 
-/* Modal Styles */
+/* =====================
+   MOBILE CONTROLS
+===================== */
+.mobile-controls {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+}
+
+.mobile-controls .side {
+  display: flex;
+  gap: 8px;
+}
+
+.mobile-controls button {
+  width: 60px;
+  height: 60px;
+  font-size: 22px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #000;
+  touch-action: none;
+}
+
+/* TAMPILKAN DI HP */
+@media (max-width: 768px) {
+  .mobile-controls {
+    display: flex;
+  }
+}
+/* =====================
+   MODAL STYLES 
+   ==================== */
 .modal {
   position: fixed;
   inset: 0;

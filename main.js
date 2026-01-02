@@ -429,6 +429,7 @@ function showModal(objectName) {
   pauseRender = true;
   canvas.style.pointerEvents = "none";
   document.body.style.cursor = "default";
+  document.querySelector(".mobile-controls")?.classList.add("hidden");
 }
 
 function hideModal() {
@@ -439,6 +440,7 @@ function hideModal() {
   modal.classList.add("hidden");
   pauseRender = false;
   canvas.style.pointerEvents = "auto";
+  document.querySelector(".mobile-controls")?.classList.remove("hidden");
 }
 
 // =====================
@@ -549,6 +551,28 @@ function onKeyUp(e) {
       break;
   }
 }
+
+// Mobile Controls
+const mobileButtons = document.querySelectorAll(".mobile-controls button");
+
+mobileButtons.forEach((btn) => {
+  const dir = btn.dataset.dir;
+
+  btn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    if (!gameStarted || modalOpen) return;
+    pressedButtons[dir] = true;
+  });
+
+  btn.addEventListener("touchend", (e) => {
+    e.preventDefault();
+    pressedButtons[dir] = false;
+  });
+
+  btn.addEventListener("touchcancel", () => {
+    pressedButtons[dir] = false;
+  });
+});
 
 // =====================
 // PLAYER LOGIC
