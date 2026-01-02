@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="experience">
+      <canvas id="experience-canvas"></canvas>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-text" id="loadingText">Loading...</div>
+
+      <div class="loading-ready hidden" id="loadingReady">
+        <button class="enter-button">Ssup Skater!</button>
+        <div class="instructions">~ use arrow keys to move ~</div>
+      </div>
+    </div>
+
+    <div class="modal hidden">
+      <div class="modal-wrapper">
+        <div class="modal-header">
+          <h1 class="modal-title">Project One</h1>
+          <button class="modal-exit-button">exit</button>
+        </div>
+        <div class="modal-content" id="projectList">
+          <img
+            src="${project.image}"
+            class="project-image"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="this.remove()"
+          />
+        </div>
+      </div>
+    </div>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@v0.149.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.149.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
